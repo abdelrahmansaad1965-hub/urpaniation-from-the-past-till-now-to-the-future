@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Urban Genesis | Evolution of Cities</title>
+  <!-- Google Fonts + Tailwind CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+            'serif': ['Cormorant Garamond', 'serif'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards',
+            'glow-soft': 'glowSoft 3s infinite ease-in-out',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            glowSoft: {
+              '0%, 100%': { boxShadow: '0 0 5px rgba(255, 215, 0, 0.15)' },
+              '50%': { boxShadow: '0 0 20px rgba(255, 215, 0, 0.3)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* custom global styles, marble texture overlays & scroll behavior */
+    body {
+      background-color: #05070A;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* marble-texture for history section */
+    .marble-bg {
+      background: radial-gradient(circle at 20% 30%, rgba(245, 240, 225, 0.05) 2%, transparent 2.5%),
+                  radial-gradient(circle at 70% 85%, rgba(210, 180, 140, 0.04) 1.8%, transparent 2%),
+                  linear-gradient(135deg, #0a0e14 0%, #0c1018 100%);
+      background-size: 40px 40px, 35px 35px, auto;
+    }
+
+    /* gold accent elements */
+    .gold-border {
+      border-image: none;
+      box-shadow: 0 4px 14px -2px rgba(212, 175, 55, 0.2);
+    }
+    .gold-text-glow {
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+    }
+    
+    /* cyber-blue futuristic accent */
+    .cyber-glow {
+      transition: all 0.3s ease;
+    }
+    .cyber-glow:hover {
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.5);
+      border-color: #0ff;
+    }
+
+    /* scroll reveal initial state */
+    .reveal {
+      opacity: 0;
+      transform: translateY(42px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* card hover interactive animations */
+    .historic-card, .grid-card, .amenity-item {
+      transition: all 0.35s ease;
+    }
+    .historic-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      background: rgba(30, 25, 20, 0.85);
+      border-color: #d4af37;
+      box-shadow: 0 25px 30px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+    .grid-card:hover {
+      transform: translateY(-6px);
+      border-color: #0ff;
+      background: rgba(0, 150, 255, 0.08);
+      box-shadow: 0 20px 30px -15px rgba(0, 200, 255, 0.2);
+    }
+    .amenity-item:hover {
+      transform: scale(1.02) translateX(4px);
+      background: linear-gradient(90deg, rgba(0, 255, 255, 0.1), transparent);
+      border-left-color: #0ff;
+    }
+
+    /* typing cursor */
+    .typed-cursor {
+      display: inline-block;
+      width: 3px;
+      background-color: #d4af37;
+      margin-left: 6px;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* sticky header backdrop */
+    .sticky-gloss {
+      backdrop-filter: blur(14px);
+      background: rgba(5, 7, 12, 0.85);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f16; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 8px; }
+  </style>
+</head>
+<body class="text-gray-200">
+
+  <!-- Sticky Navigation with smooth scroll -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 sticky-gloss" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex flex-wrap justify-between items-center">
+      <div class="text-xl md:text-2xl font-bold tracking-tight">
+        <span class="bg-gradient-to-r from-amber-300 to-yellow-500 bg-clip-text text-transparent">URBAN</span>
+        <span class="text-white">·CHRONICLES</span>
+      </div>
+      <nav class="hidden md:flex space-x-7 text-sm font-medium">
+        <a href="#hero" class="hover:text-amber-300 transition">Home</a>
+        <a href="#ancient" class="hover:text-amber-300 transition">Ancient Eras</a>
+        <a href="#american-grid" class="hover:text-cyan-300 transition">American Grid</a>
+        <a href="#amenities" class="hover:text-cyan-300 transition">Urban Essentials</a>
+        <a href="#future" class="hover:text-cyan-300 transition">Future Cities</a>
+      </nav>
+      <button id="mobileMenuBtn" class="md:hidden text-2xl text-amber-300">☰</button>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden flex-col space-y-4 px-6 py-5 bg-black/80 backdrop-blur-lg border-t border-amber-500/30">
+      <a href="#hero" class="block hover:text-amber-300">Home</a>
+      <a href="#ancient" class="block hover:text-amber-300">Ancient Eras</a>
+      <a href="#american-grid" class="block hover:text-cyan-300">American Grid</a>
+      <a href="#amenities" class="block hover:text-cyan-300">Urban Essentials</a>
+      <a href="#future" class="block hover:text-cyan-300">Future Cities</a>
+    </div>
+  </header>
+
+  <main class="pt-20 md:pt-24">
+    <!-- HERO Section with typing effect -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center px-6 md:px-12 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(212,175,55,0.1)_0%,_transparent_70%)] pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto w-full z-10 py-12">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 bg-amber-950/30 rounded-full px-4 py-1.5 border border-amber-500/40 mb-6 backdrop-blur-sm">
+            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span>
+            <span class="text-xs uppercase tracking-wider font-semibold text-amber-200">Urban morphology</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
+            <span id="typedHeroText"></span><span class="typed-cursor"></span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-300 max-w-2xl mt-6 leading-relaxed border-l-4 border-amber-400 pl-5">From the banks of the Nile to Manhattan’s grid, and now AI-driven hypercities — a cinematic journey through 5,000 years of urban civilization.</p>
+          <div class="flex flex-wrap gap-5 mt-10">
+            <a href="#ancient" class="px-7 py-3 rounded-full bg-amber-700/20 border border-amber-500 text-amber-200 font-medium backdrop-blur transition-all hover:bg-amber-500/30 hover:text-white">Explore Ancient Roots →</a>
+            <a href="#future" class="px-7 py-3 rounded-full bg-cyan-800/20 border border-cyan-400 text-cyan-200 font-medium transition-all hover:bg-cyan-500/20 hover:border-cyan-300">See Future Visions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Ancient Era (Golden & Marble accents) -->
+    <section id="ancient" class="py-24 md:py-32 px-6 md:px-12 marble-bg relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-amber-400 font-serif tracking-wider text-sm uppercase">foundations of civilization</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-3 font-serif gold-text-glow">Ancient Urban Masterpieces</h2>
+          <div class="w-24 h-0.5 bg-gradient-to-r from-amber-400 to-amber-600 mx-auto mt-4"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Egypt Card -->
+          <div class="historic-card rounded-2xl bg-black/40 backdrop-blur-sm border border-amber-800/40 p-6 reveal transition-all duration-300" data-delay="0">
+            <div class="text-5xl mb-4">🏛️</div>
+            <h3 class="text-2xl font-bold text-amber-300">Ancient Egypt</h3>
+            <p class="text-gray-300 mt-2 text-sm leading-relaxed">Thebes & Memphis: Monumental geometry, axial planning, and divine urban hierarchy. Cities built around temples, necropolises, and the Nile’s rhythm — early examples of sacred urbanism.</p>
+            <div class="mt-4 flex gap-2 text-xs text-amber-400/80"><span>✓ Grid-like worker villages</span><span>✓ Zonal hierarchy</span></div>
+          </div>
+          <!-- Greece Card -->
+          <div class="historic-card rounded-2xl bg-black/40 backdrop-blur-sm border border-amber-800/40 p-6 reveal transition-all duration-300" data-delay="0.1">
+            <div class="text-5xl mb-4">🏺</div>
+            <h3 class="text-2xl font-bold text-amber-300">Classical Greece</h3>
+            <p class="text-gray-300 mt-2 text-sm leading-relaxed">Hippodamian plan: orthogonal grids, public agoras, and democratic spaces. Athens & Miletus introduced citizen-centered design with theaters, gymnasia, and civic pride.</p>
+            <div class="mt-4 flex gap-2 text-xs text-amber-400/80"><span>✓ Agora as heart</span><span>✓ Stoas & public life</span></div>
+          </div>
+          <!-- Rome Card -->
+          <div class="historic-card rounded-2xl bg-black/40 backdrop-blur-sm border border-amber-800/40 p-6 reveal transition-all duration-300" data-delay="0.2">
+            <div class="text-5xl mb-4">🏟️</div>
+            <h3 class="text-2xl font-bold text-amber-300">Imperial Rome</h3>
+            <p class="text-gray-300 mt-2 text-sm leading-relaxed">Concrete, aqueducts, and insulae. Rome perfected infrastructure: sewers, roads, and multi-level housing. A model of military efficiency & monumental architecture (Forums, Colosseum).</p>
+            <div class="mt-4 flex gap-2 text-xs text-amber-400/80"><span>✓ Advanced engineering</span><span>✓ Regional connectivity</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: The American Grid (Savannah + Manhattan Zoning) -->
+    <section id="american-grid" class="py-24 md:py-32 px-6 md:px-12 bg-[#070b12] relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="text-cyan-300 font-mono text-sm tracking-widest">★ the american experiment ★</span>
+          <h2 class="text-3xl md:text-5xl font-bold mt-3 text-white">The Grid & Zoning Revolution</h2>
+          <div class="w-20 h-0.5 bg-cyan-400 mx-auto mt-4"></div>
+          <p class="text-gray-300 mt-4">Order, expansion, and the birth of modern urban regulations.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Savannah Card -->
+          <div class="grid-card bg-black/30 rounded-2xl border border-cyan-800/40 p-7 backdrop-blur-sm reveal transition-all">
+            <div class="flex items-center gap-3"><span class="text-4xl">🌳</span><h3 class="text-2xl font-bold text-cyan-300">Savannah, Georgia</h3></div>
+            <p class="text-gray-200 mt-3 leading-relaxed"><strong class="text-amber-300">America’s first planned city (1733)</strong> — Designed by James Oglethorpe, Savannah introduced a revolutionary ward system: public squares surrounded by residential blocks and civic lots. The result: walkable, airy, and socially balanced urban fabric that influenced later planning movements.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><span class="text-xs bg-cyan-900/40 px-2 py-1 rounded">24 original squares</span><span class="text-xs bg-cyan-900/40 px-2 py-1 rounded">trustee lots</span></div>
+          </div>
+          <!-- Manhattan Grid Card -->
+          <div class="grid-card bg-black/30 rounded-2xl border border-cyan-800/40 p-7 backdrop-blur-sm reveal transition-all" data-delay="0.1">
+            <div class="flex items-center gap-3"><span class="text-4xl">🗽</span><h3 class="text-2xl font-bold text-cyan-300">Manhattan & The 1811 Grid</h3></div>
+            <p class="text-gray-200 mt-3 leading-relaxed">The Commissioner’s Plan imposed a rigid street grid of 12 avenues and 155 crosstown streets. <strong class="text-cyan-200">Zoning resolution (1916)</strong> emerged as a response to skyscrapers shadowing streets — the first comprehensive zoning code, shaping density, light, and the modern high-rise city.</p>
+            <div class="mt-4 flex gap-2 text-xs bg-black/50 w-fit px-3 py-1 rounded-full border border-cyan-500/30">🏙️ Setback laws → iconic skyscraper silhouettes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Urban Essentials (Amenities & Facilities) Visual List -->
+    <section id="amenities" class="py-24 md:py-28 px-6 md:px-12 bg-gradient-to-b from-[#080c14] to-[#03060b]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold">🧩 <span class="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Essential Urban Amenities</span></h2>
+          <p class="text-gray-400 mt-2">Every thriving city must provide these foundational layers</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all"><span class="text-3xl">💧</span><div><h3 class="font-bold">Water & Sanitation</h3><p class="text-sm text-gray-300">Clean water grids, sewage systems, resilient supply.</p></div></div>
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all" data-delay="0.05"><span class="text-3xl">⚡</span><div><h3 class="font-bold">Energy Networks</h3><p class="text-sm text-gray-300">Reliable electricity, microgrids, renewable integration.</p></div></div>
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all" data-delay="0.1"><span class="text-3xl">🚊</span><div><h3 class="font-bold">Mobility & Transit</h3><p class="text-sm text-gray-300">Subways, bus corridors, pedestrian-first design.</p></div></div>
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all" data-delay="0.15"><span class="text-3xl">🏥</span><div><h3 class="font-bold">Healthcare Access</h3><p class="text-sm text-gray-300">Hospitals, clinics, emergency response systems.</p></div></div>
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all" data-delay="0.2"><span class="text-3xl">📚</span><div><h3 class="font-bold">Education & Libraries</h3><p class="text-sm text-gray-300">Schools, universities, knowledge hubs for all ages.</p></div></div>
+          <div class="amenity-item flex items-start gap-4 p-4 rounded-xl border-l-4 border-cyan-500 bg-white/5 backdrop-blur-sm reveal transition-all" data-delay="0.25"><span class="text-3xl">🌳</span><div><h3 class="font-bold">Public Green Space</h3><p class="text-sm text-gray-300">Parks, gardens, ecological corridors for wellbeing.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: The Future - Smart Cities & AI Urbanization -->
+    <section id="future" class="py-24 md:py-32 px-6 md:px-12 relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_#0ff_0%,_transparent_60%)] opacity-10 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+          <div class="flex-1 reveal">
+            <span class="text-cyan-400 font-mono text-sm border-l-3 border-cyan-400 pl-3">◉ horizon 2050</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-3 leading-tight">Smart Cities & <span class="text-cyan-300">AI-driven Urbanization</span></h2>
+            <p class="text-gray-200 text-lg mt-5 leading-relaxed">Generative AI, digital twins, and autonomous infrastructure are rewriting urban DNA. Real-time energy optimization, adaptive traffic, and citizen-centric governance — cities become cognitive ecosystems that learn and evolve.</p>
+            <ul class="mt-6 space-y-3">
+              <li class="flex gap-3 items-start"><span class="text-cyan-400 text-xl">▹</span><span>Predictive analytics for climate resilience & waste reduction</span></li>
+              <li class="flex gap-3 items-start"><span class="text-cyan-400 text-xl">▹</span><span>Autonomous mobility + shared aerial corridors (UAM)</span></li>
+              <li class="flex gap-3 items-start"><span class="text-cyan-400 text-xl">▹</span><span>Sentient infrastructure: self-repairing roads, smart lighting</span></li>
+              <li class="flex gap-3 items-start"><span class="text-cyan-400 text-xl">▹</span><span>Ethical AI & participatory platforms for inclusive planning</span></li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="px-4 py-2 rounded-full bg-cyan-950/50 text-cyan-200 text-sm border border-cyan-500/50">Digital twins</span>
+              <span class="px-4 py-2 rounded-full bg-cyan-950/50 text-cyan-200 text-sm border border-cyan-500/50">IoT mesh</span>
+              <span class="px-4 py-2 rounded-full bg-cyan-950/50 text-cyan-200 text-sm border border-cyan-500/50">Urban AI ethics</span>
+            </div>
+          </div>
+          <div class="flex-1 reveal" data-delay="0.2">
+            <div class="bg-black/40 rounded-2xl border border-cyan-500/30 p-6 backdrop-blur-md cyber-glow">
+              <div class="flex items-center space-x-2 border-b border-cyan-700 pb-3 mb-4"><div class="h-3 w-3 rounded-full bg-red-500"></div><div class="h-3 w-3 rounded-full bg-yellow-500"></div><div class="h-3 w-3 rounded-full bg-green-500"></div><span class="text-xs text-cyan-300 ml-2">urban_cognitive_engine.sh</span></div>
+              <pre class="text-xs font-mono text-cyan-300 overflow-x-auto"><code>$> AI predicts 6% population growth by 2032
+>> adjusting energy & water allocation models
+✔ carbon intensity reduction: 31% simulated
+>> generating new mixed-use zones for equity
+[neural_network] walkability score +22%</code></pre>
+              <div class="mt-4 text-right text-[11px] text-gray-400">live inference · urban digital twin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 text-center text-gray-400 text-sm">
+      <div class="max-w-7xl mx-auto px-6">© 2025 Urban Chronicles — The Evolution of Cities. A visual journey from ancient stones to neural grids.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      // Typing Animation for Hero heading
+      const heroHeading = "The Urban Journey: From Ancient Origins to AI Cities.";
+      const typedSpan = document.getElementById("typedHeroText");
+      let idx = 0;
+      function typeHero() {
+        if (idx < heroHeading.length) {
+          typedSpan.textContent += heroHeading.charAt(idx);
+          idx++;
+          setTimeout(typeHero, 55);
+        }
+      }
+      if (typedSpan) typeHero();
+
+      // Scroll Reveal Intersection Observer
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const delayAttr = el.getAttribute('data-delay');
+            if (delayAttr) {
+              setTimeout(() => el.classList.add('revealed'), parseFloat(delayAttr) * 1000);
+            } else {
+              el.classList.add('revealed');
+            }
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+      revealElements.forEach(el => observer.observe(el));
+
+      // Manual early reveal for visible elements
+      window.addEventListener('load', () => {
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 80) {
+            if (el.getAttribute('data-delay')) {
+              setTimeout(() => el.classList.add('revealed'), parseFloat(el.getAttribute('data-delay')) * 1000);
+            } else {
+              el.classList.add('revealed');
+            }
+            observer.unobserve(el);
+          }
+        });
+      });
+
+      // Smooth Scroll for all anchor links + header offset
+      const allLinks = document.querySelectorAll('a[href^="#"]');
+      allLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const hash = this.getAttribute('href');
+          if (hash === "#" || hash === "") return;
+          const target = document.querySelector(hash);
+          if (target) {
+            e.preventDefault();
+            const offset = 80;
+            const elementPos = target.getBoundingClientRect().top;
+            const scrollPos = window.pageYOffset + elementPos - offset;
+            window.scrollTo({ top: scrollPos, behavior: "smooth" });
+            // close mobile menu if open
+            const mobileNav = document.getElementById('mobileNav');
+            if (mobileNav && !mobileNav.classList.contains('hidden')) mobileNav.classList.add('hidden');
+            history.pushState(null, null, hash);
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+        document.addEventListener('click', (e) => {
+          if (!mobileNav.contains(e.target) && !mobileBtn.contains(e.target) && !mobileNav.classList.contains('hidden')) {
+            mobileNav.classList.add('hidden');
+          }
+        });
+      }
+
+      // Sticky header enhancement on scroll
+      const header = document.getElementById('mainHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) header.classList.add('bg-black/90');
+        else header.classList.remove('bg-black/90');
+      });
+    })();
+  </script>
+</body>
+</html>
